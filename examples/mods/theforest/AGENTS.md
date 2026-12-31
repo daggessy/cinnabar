@@ -98,10 +98,18 @@ Work is never done directly in the main checkout. For every change:
    alone and works on its own branch.
 2. Implement in the worktree (mod changes, client changes, or both), run the
    checks the root `AGENTS.md` requires for the touched crates, and commit on
-   the branch with a descriptive message.
+   the branch: one descriptive commit per coherent piece (mod, client, tests
+   or docs), so the branch history reads as the change did.
 3. Push the branch to GitHub (`git push -u origin <topic>`).
-4. Merge the branch into `main` and push `main`. After integration, remove the
-   worktree and delete the local branch; the remote branch may stay.
+4. Merge into `main` from the main checkout and push `main`: the merge itself
+   is a commit with a descriptive message, made only once the branch commits
+   are pushed and building. Never leave an implementation uncommitted in the
+   worktree or the main checkout — the cycle is only done when the commits
+   are pushed.
+5. After the merge, verify on `main` that the branch commits landed
+   (`git log`), then remove the worktree and delete the local branch; the
+   remote branch may stay. Report the state accurately: pushed, committed,
+   or still in progress in the worktree.
 
 ## Deploy loop (client + mod + local server)
 

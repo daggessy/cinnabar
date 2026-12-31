@@ -14,6 +14,7 @@ Internal notes and agent reports stay in the private checkout; implementation, t
 | [Vanilla comparison](docs/agents/live-testing.md#vanilla-comparison) | Every new or changed behavior with a Bedrock counterpart |
 | [Live testing](docs/agents/live-testing.md) | Rendered frames, profiling, acceptance gates |
 | [Client MCP](docs/agents/client-mcp.md) | Scripted client input and recordings |
+| [theforest mod](examples/mods/theforest/AGENTS.md) | Paired-mod sessions: read it alongside this file; the work centres on the mod, under this file's repo rules |
 
 ## Behavior and architecture
 
